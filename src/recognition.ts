@@ -13,6 +13,8 @@ export interface CharacterBox {
   height: number
   label: string
   line: number
+  needsReview?: boolean
+  confidence?: number
 }
 
 export interface LineReview {
@@ -84,6 +86,12 @@ export async function recognize(file: File, model: ModelId, signal: AbortSignal)
     throw new Error('暂时无法连接识读服务。请检查网络后重试。')
   }
   if (!response.ok) {
+    if (response.status === 503 || response.status === 422) {
+      const error = await response.json().catch(() => null)
+      if (isRecord(error) && typeof error.detail === 'string' && error.detail.trim()) {
+        throw new Error(error.detail)
+      }
+    }
     const message = response.status === 413 ? '图片超出服务大小限制，请缩小后重试。'
       : response.status === 422 ? '服务无法读取这张照片，请换一张清晰的盲文照片。'
         : '识读服务暂时无法处理这张照片，请稍后重试。'

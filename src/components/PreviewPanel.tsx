@@ -21,7 +21,7 @@ export function ImageFrame({ photo, boxes, activeLine, showBoxes }: {
     <img src={photo.url} alt={photo.example ? `合成的英文盲文纸页，${photo.example === 'clear' ? '光照均匀' : '右侧有阴影'}` : '用于识读的盲文纸页'} draggable={false} />
     <div className="photo-boxes" aria-hidden="true">
       {boxes.map((box, index) => (showBoxes || box.line === activeLine) && (
-        <span className={box.line === activeLine ? 'character-box is-active' : 'character-box'}
+        <span className={`character-box${box.line === activeLine ? ' is-active' : ''}${box.needsReview === true ? ' needs-review' : ''}`}
           key={index} style={{
             left: `${box.x * 100}%`, top: `${box.y * 100}%`,
             width: `${box.width * 100}%`, height: `${box.height * 100}%`,

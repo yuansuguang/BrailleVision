@@ -151,7 +151,9 @@ export function ResultPanel({ state, model, onModel, activeLine, onLine, onRetry
         <div>{reviewCount || result.retake ? <>
           {result.reviews.map((review, index) => <p key={index}>{review.message}</p>)}
           {result.retake && <p>{result.retake}</p>}
-        </> : <p>可对照原图核对每一行。</p>}</div>
+        </> : model !== 'vlm-zero-shot' && <p>可对照原图核对每一行。</p>}
+          {model === 'vlm-zero-shot' && <p>零样本模型可能补写原图中没有的内容，请逐行核对。</p>}
+        </div>
       </div>}
     </div>
     <div className="result-actions">

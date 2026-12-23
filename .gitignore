@@ -2,3 +2,8 @@ node_modules/
 dist/
 *.local
 .DS_Store
+.runtime/
+.venv/
+models/
+__pycache__/
+*.pyc

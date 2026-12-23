@@ -110,6 +110,8 @@ svg { flex-shrink: 0; }
   color: var(--paper); background: #28544116; font: 650 10px/1 var(--mono);
 }
 .character-box.is-active { border-color: var(--green-deep); background: #285441bc; }
+.character-box.needs-review { border: 2px dashed #a04b08; background: #ef9e3826; }
+.character-box.needs-review.is-active { background: #874206e0; }
 .photo-label {
   position: absolute; inset: 12px auto auto 12px; display: flex; align-items: center; gap: 6px;
   padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px;
